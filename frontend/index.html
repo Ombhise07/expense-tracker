@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Include Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <h2>Expense Tracker</h2>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left Column: Input & Trend -->
+    <div class="column left-col">
+      <section class="card input-card">
+        <div class="input-group">
+          <input id="title" placeholder="Expense title">
+          <input id="amount" type="number" placeholder="Amount">
+          <input id="category" placeholder="Category">
+          <input id="date" type="date">
+          <button onclick="addExpense()" id="submitBtn">Add Expense</button>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <h3>Daily Trend</h3>
+        <canvas id="weeklyTrendChart"></canvas>
+      </section>
+    </div>
+
+    <!-- Right Column: List & Category Chart -->
+    <div class="column right-col">
+      <section class="card display-card">
+        <div class="list-header">
+          <h3>Recent Expenses</h3>
+        </div>
+                <div class="list-wrapper">
+          <ul id="list"></ul>
+        </div>
+
+        <div class="mini-chart-section">
+            <canvas id="weeklyChart"></canvas>
+        </div>
+
+        <div class="summary-footer">
+          <span>Weekly Total</span>
+          <strong id="weeklyTotal">₹0.00</strong>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
